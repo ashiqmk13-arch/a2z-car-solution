@@ -125,7 +125,7 @@ tailwind.config = {
         <span class="material-symbols-outlined absolute left-2.5 top-2 text-slate-400 text-lg">search</span>
         <input id="global-search" type="text" placeholder="Search accessories..." class="w-full pl-9 pr-3 py-1.5 rounded-md bg-navy-mid text-white placeholder-slate-400 text-sm border border-slate-700 focus:outline-none focus:border-amber">
       </div>
-      <span id="auth-mode-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>MobiKwik Active</span>
+      <span id="auth-mode-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>UPI Direct</span>
       <button type="button" data-nav="#/cart" class="relative p-2 rounded-lg hover:bg-navy-mid transition shrink-0" aria-label="Cart">
         <span class="material-symbols-outlined">shopping_cart</span>
         <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-crimson text-white text-[10px] font-bold flex items-center justify-center">0</span>
@@ -171,7 +171,7 @@ tailwind.config = {
           </div>
         </div>
         <div class="rounded-xl overflow-hidden border border-slate-700 shadow-2xl">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhzRi3tlRenNTzy9b2WwlwyctF0ttBgMupteDWeeKSXQ3gjeCS7Hg6DOcBiqNh9ngj1OxDWEnPEWh__dWj53XKpAwvbQHhxrCLj35CYQd81pn6zvbN_hGDO1MEkYGz81Qap3JUGTfn6Rsc3k7UoRmFm2bwc3kqOwHoLdspUsmp4PL48CA7U-YQtzYWWy71jFkHTZukENc0pDzPMwDhJeRZp22qLu-diVQbmFpEzNZuA_KuQy1HaU-oSEY" alt="Custom diamond-quilted leather car seat covers" class="w-full h-64 md:h-80 object-cover">
+          <img src="./images/hero.jpg" alt="Custom diamond-quilted leather car seat covers" class="w-full h-64 md:h-80 object-cover">
         </div>
       </div>
     </div>
@@ -357,27 +357,34 @@ tailwind.config = {
                     <rect x="78" y="84" width="14" height="10" fill="#000F1D"/><rect x="48" y="86" width="10" height="8" fill="#000F1D"/>
                   </svg>
                 </div>
-                <div class="flex-1 text-sm space-y-2 w-full">
+                <div class="flex-1 text-sm space-y-2.5 w-full">
                   <div class="font-bold text-ink" id="co-upi-name">A2Z Car Solution</div>
-                  <p class="text-xs text-ink-muted">Scan using any UPI app (GPay, PhonePe, Paytm, MobiKwik, BHIM) and click Verify below.</p>
+                  <p class="text-xs text-ink-muted">Pay directly to our official UPI ID using any UPI app (GPay, PhonePe, Paytm, BHIM), then enter your UTR / Transaction Reference below.</p>
                   <div class="flex flex-wrap items-center gap-2">
                     <code id="co-upi-id" class="px-2.5 py-1 bg-white border border-line rounded text-xs font-mono">a2zcarsolution@upi</code>
                     <button type="button" id="copy-upi-btn" class="text-xs font-semibold text-crimson hover:underline">Copy UPI ID</button>
                   </div>
-                  <div class="grid sm:grid-cols-2 gap-2 pt-1">
-                    <input id="co-utr" type="text" placeholder="12-digit UTR / Ref No. (optional)" class="w-full rounded border border-line px-3 py-1.5 text-xs bg-white font-mono">
-                    <button type="button" id="btn-verify-upi" class="px-3 py-1.5 rounded bg-navy hover:bg-navy-mid text-white text-xs font-semibold flex items-center justify-center gap-1">
-                      <span class="material-symbols-outlined text-sm">sync</span> Check Recent Payments
-                    </button>
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <a id="co-upi-pay-link" href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-xs">
+                      <span class="material-symbols-outlined text-base">account_balance_wallet</span> Pay via UPI App
+                    </a>
+                    <span class="text-[11px] text-ink-muted">Opens your installed UPI app on mobile</span>
+                  </div>
+                  <div class="pt-1">
+                    <label class="block text-[11px] font-semibold text-ink mb-1">UTR / UPI Reference Number (after payment)</label>
+                    <input id="co-utr" type="text" placeholder="Enter 12-digit UTR / Ref No. from your UPI app" class="w-full rounded border border-line px-3 py-1.5 text-xs bg-white font-mono">
                   </div>
                 </div>
               </div>
-              <div id="co-upi-status" class="hidden rounded-lg p-3 text-xs flex flex-wrap items-center justify-between gap-2"></div>
+              <div class="rounded-lg p-2.5 text-xs bg-amber/10 border border-amber/30 text-amber-dark flex items-start gap-2">
+                <span class="material-symbols-outlined text-base shrink-0 mt-0.5">schedule</span>
+                <span>After placing your order, payment status stays <strong>Pending Approval</strong> until Admin verifies your UPI transfer and approves dispatch.</span>
+              </div>
             </div>
           </div>
 
           <button type="submit" id="place-order-btn" class="w-full py-3 rounded-lg bg-crimson hover:bg-crimson-bright text-white font-bold text-base shadow transition">
-            Verify UPI &amp; Place Order
+            Place Order (Submit UPI Ref)
           </button>
         </form>
 
@@ -801,66 +808,65 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- TAB: UPI APP INTEGRATION (ADMIN ONLY) -->
+        <!-- TAB: UPI SETTINGS & PAYMENT APPROVALS (ADMIN ONLY) -->
         <div id="admin-tab-payments" class="admin-tab-panel hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 class="text-2xl font-bold">UPI App Integration (Admin Only)</h1>
-              <p class="text-xs text-ink-muted">Connect MobiKwik, Paytm or PhonePe to read recent received payments and automatically approve customer UPI orders.</p>
+              <h1 class="text-2xl font-bold">UPI Payments &amp; Approvals</h1>
+              <p class="text-xs text-ink-muted">Customers are redirected directly to your UPI ID to pay. Review incoming UTR references below and click Approve Payment to proceed to dispatch.</p>
             </div>
-            <button type="button" id="btn-sync-mobikwik" class="px-3.5 py-2 rounded-lg bg-navy text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-navy-mid">
-              <span class="material-symbols-outlined text-base">sync</span> Sync Recent Payments
-            </button>
+            <span id="admin-pending-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber/20 text-amber-dark border border-amber/40">0 Pending</span>
           </div>
 
-          <div class="grid lg:grid-cols-2 gap-5">
-            <!-- Linked Merchant App Card -->
-            <div class="bg-white rounded-xl border border-line-soft p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h2 class="font-bold text-base">Merchant UPI App Connection</h2>
-                <span id="admin-upi-conn-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-success">Connected</span>
+          <!-- Storefront Payment Settings -->
+          <div class="bg-white rounded-xl border border-line-soft p-5 space-y-4 max-w-2xl">
+            <h2 class="font-bold text-base">Your Merchant UPI Settings</h2>
+            <div class="grid sm:grid-cols-2 gap-3" id="admin-pay-toggles"></div>
+            <div class="grid sm:grid-cols-2 gap-3 border-t border-line-soft pt-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Merchant UPI ID (customers pay here)</label>
+                <input id="admin-upi-id" type="text" placeholder="yourname@okaxis" class="w-full rounded border border-line px-3 py-2 text-sm font-mono">
               </div>
-              <div id="admin-upi-conn-info" class="p-3.5 rounded-lg bg-surface-low border border-line-soft text-xs space-y-1"></div>
-              <div class="grid sm:grid-cols-2 gap-2.5">
-                <select id="admin-upi-provider" class="rounded-md border border-line px-3 py-2 text-xs bg-white font-semibold">
-                  <option value="MobiKwik">MobiKwik</option>
-                  <option value="PhonePe">PhonePe</option>
-                  <option value="Paytm">Paytm</option>
-                </select>
-                <input id="admin-upi-mobile" type="tel" maxlength="10" placeholder="10-digit registered mobile" class="rounded-md border border-line px-3 py-2 text-xs font-mono">
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="btn-connect-upi-app" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimson-bright text-white text-xs font-semibold">Connect / Switch via OTP</button>
-                <button type="button" id="btn-disconnect-upi-app" class="px-4 py-2 rounded-lg border border-line text-xs font-semibold hover:bg-surface-low">Disconnect</button>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Merchant Display Name</label>
+                <input id="admin-upi-name" type="text" placeholder="A2Z Car Solution" class="w-full rounded border border-line px-3 py-2 text-sm">
               </div>
             </div>
+            <button type="button" id="btn-save-pay-cfg" class="px-5 py-2 rounded-lg bg-navy hover:bg-navy-mid text-white text-xs font-semibold">Save UPI Settings</button>
+          </div>
 
-            <!-- Storefront Payment Settings -->
-            <div class="bg-white rounded-xl border border-line-soft p-5 space-y-4">
-              <h2 class="font-bold text-base">Customer Checkout Settings</h2>
-              <div class="space-y-2.5" id="admin-pay-toggles"></div>
-              <div class="border-t border-line-soft pt-3 space-y-2.5">
-                <div>
-                  <label class="block text-xs font-semibold mb-1">Merchant UPI ID</label>
-                  <input id="admin-upi-id" type="text" class="w-full rounded border border-line px-3 py-1.5 text-sm font-mono">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold mb-1">Merchant Display Name</label>
-                  <input id="admin-upi-name" type="text" class="w-full rounded border border-line px-3 py-1.5 text-sm">
-                </div>
-                <button type="button" id="btn-save-pay-cfg" class="px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold">Save UPI Settings</button>
+          <!-- Pending Payment Approvals Queue -->
+          <div class="bg-white rounded-xl border border-amber/40 overflow-hidden">
+            <div class="px-4 py-3 bg-amber/10 border-b border-amber/30 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-bold text-sm text-amber-dark">Pending Payment Approvals</h2>
+                <p class="text-[11px] text-ink-muted">Check your bank / UPI app for the matching amount &amp; UTR, then approve to proceed.</p>
               </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-ink-muted uppercase text-[10px]">
+                  <tr>
+                    <th class="p-3">Order / Date</th>
+                    <th class="p-3">Customer</th>
+                    <th class="p-3">UTR / Ref ID</th>
+                    <th class="p-3 text-right">Amount ₹</th>
+                    <th class="p-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-pending-tbody" class="divide-y divide-line-soft"></tbody>
+              </table>
             </div>
           </div>
 
-          <!-- Live MobiKwik Recent Payments Reader -->
+          <!-- Approved & Historical Payments Feed -->
           <div class="bg-white rounded-xl border border-line-soft overflow-hidden">
             <div class="px-4 py-3 bg-surface-low border-b border-line-soft flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="font-bold text-sm" id="admin-feed-title">MobiKwik Recent Payments Feed</h2>
-                <p class="text-[11px] text-ink-muted">Matched payments carry the green <strong>Payment Approved</strong> tag automatically.</p>
+                <h2 class="font-bold text-sm" id="admin-feed-title">Approved &amp; Past Payments</h2>
+                <p class="text-[11px] text-ink-muted">Includes all 381 historical buyer records and every payment you approve.</p>
               </div>
-              <input id="admin-feed-search" type="text" placeholder="Search payer or amount..." class="rounded border border-line bg-white px-3 py-1 text-xs">
+              <input id="admin-feed-search" type="text" placeholder="Search payer, UTR or amount..." class="rounded border border-line bg-white px-3 py-1 text-xs">
             </div>
             <div class="overflow-x-auto max-h-96">
               <table class="w-full text-xs text-left">
@@ -868,10 +874,10 @@ tailwind.config = {
                   <tr>
                     <th class="p-3">Date / Time</th>
                     <th class="p-3">Payer Name</th>
-                    <th class="p-3">App</th>
+                    <th class="p-3">Method / UTR</th>
                     <th class="p-3">Order ID</th>
                     <th class="p-3 text-right">Amount ₹</th>
-                    <th class="p-3">Verification Tag</th>
+                    <th class="p-3">Payment Status</th>
                   </tr>
                 </thead>
                 <tbody id="admin-feed-tbody" class="divide-y divide-line-soft"></tbody>
@@ -987,13 +993,13 @@ function toAuthEmail(identifier) {
    2. PRESET DATA (Exact A2Z HTML Products + All 381 Real Buyer Records)
    ===================================================================== */
 const PRESET_IMAGES = {
-  hero: "https://lh3.googleusercontent.com/aida/ALJJyrBhzRi3tlRenNTzy9b2WwlwyctF0ttBgMupteDWeeKSXQ3gjeCS7Hg6DOcBiqNh9ngj1OxDWEnPEWh__dWj53XKpAwvbQHhxrCLj35CYQd81pn6zvbN_hGDO1MEkYGz81Qap3JUGTfn6Rsc3k7UoRmFm2bwc3kqOwHoLdspUsmp4PL48CA7U-YQtzYWWy71jFkHTZukENc0pDzPMwDhJeRZp22qLu-diVQbmFpEzNZuA_KuQy1HaU-oSEY",
-  seat: "https://lh3.googleusercontent.com/aida/ALJJyrCaX76zFwY6E09UB0X1ztrfrQkda8lWbgxpIHUidm5GZ7a21l34rj8JIpVkY7R3AiLhu1MZ0DstYJ8MhAHNpYTnfFAW-EiKFnUAvF7TzBdGkony7bv18eF6T8epazg4d9GIKM8wT6OKmSurDW9ABFvHne0hiqgWbboqCqcjYYVH4HF4FY1vn7LMd8itWgkh2zOBzctRhjVyt6cMomFVoq6mM3a86hJU-uud79zFW-tA-OIi0na8wsVq",
-  led: "https://lh3.googleusercontent.com/aida/ALJJyrC7-SnpVTveUJK3JDCeVAHJ3G7vHRJoZpwokZezHSViAe40PeZryGK9XVAbt1p3kccHNuhW49H8PQmEI9wyJMzMoF4_tpsI8NHS59pLn2FvYxlNjd6EL6U1q7fS3OIq0AnUB5jZJWSDh9mvDVot5jzL3TKxhLkiGKjfF8sUTVMVFZBq9429Y-0GFS9VW4WemLF1WX0cMWkVIDS1iHL5DT7TW-m6jHBLFghr6HL6t_5B0wIFBz-VZ0j_",
-  stereo: "https://lh3.googleusercontent.com/aida/ALJJyrCn0SjPGPbJm853qzFbi0yHN2gmBFp9n7VcRRlu2DWuNzwuAT2Swc0K9dMG4ayYIzqQqo6qkrVHpSOCCVW6XuvxfcPmo29j6DwZzgQgwwt2WzkcRVQttjp5Ej2fqC19GKl4WKoKUdtZC2XCerIyQqw9nLGTCmmTOkQNYt4FsSgtt4hX0bQ25VF_8SQ3j7LsGZGfxCT0gXmxwrzV51jOCKKEYe-2sBCIixVg-JPAhkl930r1ngb8hZ1qqIatrg",
-  cam: "https://lh3.googleusercontent.com/aida/ALJJyrAPpXxcHAf0Khy781OQMu6RN-_eZ-8Efm0ctwbc2xf9-sTLftjSKQU6urhTd0sEVtBsilzYPQdoSWrIxyoMNDAW0Lq-2F7QVv44_6Dvgt-4HNM2u8EntF8W7Z2JcGooNCMwuS4ENnanukythPU_DTCbQ4LVtSya63unHob_X39QQErScfi7Q-YYIuWtPTP7LWL8Ll5vDRim-WhAjLkcuvAYEnsvug98fBGMSgz5cMA1NOOVw_b5Dg",
-  mats: "https://lh3.googleusercontent.com/aida/ALJJyrDqCjm3tKSH8T1QpjA5b9krMkR1js_QoEMsYmo-Muz238X1BNZb2kvv4Cmi4r1Y5coYaG0WFCef75JgVeCByNNViBPWAg4iFyOAZSo_i6cWF2LwTB-WeJCK4myRWSBm4f_oHhp32gs6un1DhG7FlC72btoIp9hTYDWnuH-qeFKfnhMgwcvGYT9A3EyKR3XgYGZtzl3hTruNQcvMfSJ7e6v5k6bhE7e6AFzfDnxYcHwiyWQsLFE",
-  cover: "https://lh3.googleusercontent.com/aida/ALJJyrBFdKsr2TCK5AHfhJ6xNX3UgN2G4PofKMeE9cHRRikKy0VL45v9hUKYuWJchxpElMtvKPmT3LCjHKd1vCZ0hrGm6-jhXVEaYMWMQia4hGUDRVr4yZUtIGNbalXJNZ4msalHTUQjwc2-xLrBCs34bGdl3Ty_ksi2RNSFm--3q6VsLD-DlNONTkcBD7qkla6RaY2_Yckv2o4ruhsrNewotOv4BE7RZ7vGLcUJJirBK_3pVx7CwG-B5Q"
+  hero: "./images/hero.jpg",
+  seat: "./images/seat.jpg",
+  led: "./images/led.jpg",
+  stereo: "./images/stereo.jpg",
+  cam: "./images/cam.jpg",
+  mats: "./images/mats.jpg",
+  cover: "./images/cover.jpg"
 };
 
 const PRESET_SHOPS = [
@@ -1019,7 +1025,7 @@ const PRESET_TRANSACTIONS = [{"date":"2026-12-21","time":"09:27 AM","name":"KULD
    3. STORAGE / DB LAYER (Swap for Firestore later)
    ===================================================================== */
 const STORAGE_KEYS = {
-  products: "a2z_v2_products",
+  products: "a2z_v4_products",
   shops: "a2z_v2_shops",
   orders: "a2z_v2_orders",
   cart: "a2z_v2_cart",
@@ -1183,12 +1189,6 @@ const DB = {
    4. PAYMENT SERVICE (Simulated now — swap for live gateway APIs later)
    ===================================================================== */
 const PaymentService = {
-  async sendOtp(mobile) {
-    return new Promise(res => setTimeout(() => res({ ok: true, masked: "******" + mobile.slice(-4), code: "123456" }), 300));
-  },
-  async verifyOtp(mobile, otp) {
-    return new Promise(res => setTimeout(() => res({ ok: String(otp).length === 6 }), 300));
-  },
   async pay({ method, mobile, amount }) {
     return new Promise(res => {
       setTimeout(() => {
@@ -1376,10 +1376,10 @@ function renderNavbar() {
   document.getElementById("cart-badge").textContent = count;
 
   const badge = document.getElementById("auth-mode-badge");
-  const mApp = DB.getMerchantApp();
-  badge.innerHTML = mApp.connected
-    ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${esc(mApp.provider)} Live`
-    : `<span class="w-1.5 h-1.5 rounded-full bg-amber"></span>UPI Manual`;
+  const payCfg = DB.getPaySettings();
+  badge.innerHTML = payCfg.upi !== false
+    ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>UPI Direct`
+    : `<span class="w-1.5 h-1.5 rounded-full bg-amber"></span>COD Only`;
 
   const user = DB.getUser();
   const area = document.getElementById("nav-auth-area");
@@ -1873,43 +1873,26 @@ function renderCheckout() {
     r.onchange = () => { selectedPayMethod = r.value; lastUpiCheckResult = null; renderCheckout(); };
   });
 
-  const upiPanel = document.getElementById("upi-qr-panel");
-  upiPanel.classList.toggle("hidden", selectedPayMethod !== "UPI");
-  document.getElementById("co-upi-id").textContent = cfg.upiId || "a2zcarsolution@upi";
-  document.getElementById("co-upi-name").textContent = cfg.upiName || "A2Z Car Solution";
-  document.getElementById("copy-upi-btn").onclick = () => copyText(cfg.upiId || "a2zcarsolution@upi");
-
-  const statusBox = document.getElementById("co-upi-status");
-  if (lastUpiCheckResult && lastUpiCheckResult.approved) {
-    statusBox.className = "rounded-lg p-3 text-xs flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900";
-    statusBox.innerHTML = `<span class="flex items-center gap-1.5 font-bold"><span class="material-symbols-outlined text-base text-success">verified</span> Payment Approved</span><span class="font-mono text-[11px]">${esc(lastUpiCheckResult.provider)} • Ref ${esc(lastUpiCheckResult.refId)}</span>`;
-    statusBox.classList.remove("hidden");
-  } else {
-    statusBox.classList.add("hidden");
-  }
-
-  document.getElementById("btn-verify-upi").onclick = () => {
-    const { total } = getCartTotals();
-    const res = PaymentService.checkRecentPayment({
-      amount: total,
-      name: document.getElementById("co-name").value.trim(),
-      utr: document.getElementById("co-utr").value.trim()
-    });
-    if (!res.approved) {
-      showToast(res.reason || "Merchant UPI app is not connected", "warning");
-      return;
-    }
-    lastUpiCheckResult = res;
-    showToast(`${res.provider} verified: Payment Approved`, "success");
-    renderCheckout();
-  };
-
-  document.getElementById("place-order-btn").textContent = selectedPayMethod === "UPI"
-    ? (lastUpiCheckResult && lastUpiCheckResult.approved ? "Complete Approved Order" : "Verify UPI & Place Order")
-    : "Place COD Order";
-
   const cart = DB.getCart();
   const { subtotal, discount, total } = getCartTotals();
+  const upiId = (cfg.upiId || "a2zcarsolution@upi").trim();
+  const upiName = (cfg.upiName || "A2Z Car Solution").trim();
+  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiName)}&am=${encodeURIComponent(String(total))}&cu=INR&tn=${encodeURIComponent("A2Z Order Payment")}`;
+
+  const upiPanel = document.getElementById("upi-qr-panel");
+  upiPanel.classList.toggle("hidden", selectedPayMethod !== "UPI");
+  document.getElementById("co-upi-id").textContent = upiId;
+  document.getElementById("co-upi-name").textContent = upiName;
+  document.getElementById("copy-upi-btn").onclick = () => copyText(upiId);
+  const payLink = document.getElementById("co-upi-pay-link");
+  if (payLink) {
+    payLink.href = upiDeepLink;
+    payLink.innerHTML = `<span class="material-symbols-outlined text-base">account_balance_wallet</span> Pay ${fmtINR(total)} via UPI App`;
+  }
+
+  document.getElementById("place-order-btn").textContent = selectedPayMethod === "UPI"
+    ? "Place Order (Submit UPI Ref)"
+    : "Place COD Order";
   document.getElementById("checkout-summary").innerHTML = `
     <h2 class="font-bold text-lg mb-3">Order Summary (${cart.length} item${cart.length === 1 ? '' : 's'})</h2>
     <div class="space-y-2 text-xs mb-3 max-h-56 overflow-y-auto">
@@ -1929,11 +1912,13 @@ document.getElementById("checkout-form").onsubmit = async (e) => {
   const name = document.getElementById("co-name").value.trim();
   const utr = document.getElementById("co-utr").value.trim();
   if (selectedPayMethod === "UPI") {
-    const check = lastUpiCheckResult || PaymentService.checkRecentPayment({ amount: total, name, utr });
-    const payRes = await PaymentService.pay({ method: check.provider || "MobiKwik", mobile: phone, amount: total });
-    payRes.paymentStatus = check.approved ? "Payment Approved" : "Pending Verification";
-    payRes.utr = check.refId || utr;
-    lastUpiCheckResult = null;
+    if (!utr) {
+      showToast("Please enter your UTR / UPI Reference Number after paying.", "warning");
+      return;
+    }
+    const payRes = await PaymentService.pay({ method: "UPI Direct", mobile: phone, amount: total });
+    payRes.paymentStatus = "Pending Approval";
+    payRes.utr = utr;
     completeOrder(payRes);
   } else {
     const payRes = await PaymentService.pay({ method: "Cash on Delivery", mobile: phone, amount: total });
@@ -1945,7 +1930,7 @@ document.getElementById("checkout-form").onsubmit = async (e) => {
 function renderOtpBoxes(containerId) {
   const wrap = document.getElementById(containerId);
   wrap.innerHTML = Array.from({ length: 6 }, (_, i) =>
-    `<input type="text" inputmode="numeric" maxlength="1" class="otp-box rounded-md border border-line focus:border-crimson focus:outline-none" value="${'123456'[i]}">`
+    `<input type="text" inputmode="numeric" maxlength="1" class="otp-box rounded-md border border-line focus:border-crimson focus:outline-none" value="">`
   ).join("");
   const inputs = [...wrap.querySelectorAll("input")];
   inputs.forEach((inp, i) => {
@@ -2848,25 +2833,9 @@ document.getElementById("btn-confirm-import").onclick = () => {
 
 /* ---------- ADMIN UPI APP INTEGRATION & RECENT PAYMENTS ---------- */
 function renderAdminPayments() {
-  const mApp = DB.getMerchantApp();
-  const badge = document.getElementById("admin-upi-conn-badge");
-  const info = document.getElementById("admin-upi-conn-info");
-  badge.textContent = mApp.connected ? "Connected" : "Disconnected";
-  badge.className = mApp.connected
-    ? "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-success"
-    : "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-crimson";
-
-  info.innerHTML = mApp.connected
-    ? `<div><strong>Active App:</strong> ${esc(mApp.provider)}</div><div><strong>Linked Mobile:</strong> <span class="font-mono">${esc(mApp.masked)}</span></div><div><strong>Last Synced:</strong> ${esc(mApp.lastSynced || "Just now")}</div><div class="text-success font-semibold flex items-center gap-1 pt-0.5"><span class="material-symbols-outlined text-sm">verified</span>Reading recent payments &amp; auto-applying Payment Approved tags</div>`
-    : `<div class="text-crimson font-semibold">No UPI app connected. Connect MobiKwik, PhonePe or Paytm below to read recent payments.</div>`;
-
-  document.getElementById("admin-upi-provider").value = mApp.provider || "MobiKwik";
-  document.getElementById("admin-upi-mobile").value = mApp.mobile || "";
-  document.getElementById("admin-feed-title").textContent = `${mApp.provider || "MobiKwik"} Recent Payments Feed`;
-
   const cfg = DB.getPaySettings();
   const list = [
-    { key: "upi", name: "Customer UPI QR Checkout" },
+    { key: "upi", name: "UPI Direct Redirect Checkout" },
     { key: "cod", name: "Cash on Delivery (COD)" }
   ];
   document.getElementById("admin-pay-toggles").innerHTML = list.map(m => `
@@ -2877,79 +2846,87 @@ function renderAdminPayments() {
   document.getElementById("admin-upi-id").value = cfg.upiId || "a2zcarsolution@upi";
   document.getElementById("admin-upi-name").value = cfg.upiName || "A2Z Car Solution";
 
+  renderPendingApprovals();
   renderMerchantFeed();
 }
 
-function renderMerchantFeed() {
-  const q = (document.getElementById("admin-feed-search").value || "").toLowerCase();
-  const orders = DB.getOrders().filter(o => o.paymentApp !== "Cash on Delivery");
-  const filtered = orders.filter(o => !q || o.customer.toLowerCase().includes(q) || String(o.amount).includes(q) || o.id.toLowerCase().includes(q));
-  document.getElementById("admin-feed-tbody").innerHTML = filtered.slice(0, 60).map(o => `
-    <tr class="hover:bg-surface-low/60">
-      <td class="p-3 whitespace-nowrap text-ink-muted">${esc(o.date)}<br><span class="text-[10px]">${esc(o.time || "")}</span></td>
-      <td class="p-3 font-semibold text-ink">${esc(o.customer)}</td>
-      <td class="p-3">${esc(o.paymentApp || "MobiKwik")}</td>
-      <td class="p-3 font-mono">${esc(o.id)}</td>
-      <td class="p-3 text-right font-mono font-bold">${fmtINR(o.amount)}</td>
-      <td class="p-3">
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-success">
-          <span class="material-symbols-outlined text-xs">verified</span> ${esc(o.paymentStatus || "Payment Approved")}
-        </span>
+function renderPendingApprovals() {
+  const orders = DB.getOrders();
+  const pending = orders.filter(o => o.paymentStatus === "Pending Approval");
+  const badge = document.getElementById("admin-pending-count-badge");
+  if (badge) badge.textContent = `${pending.length} Pending`;
+
+  const tbody = document.getElementById("admin-pending-tbody");
+  if (!pending.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-ink-muted text-xs">No payments waiting for approval right now.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = pending.map(o => `
+    <tr class="hover:bg-amber/5">
+      <td class="p-3 whitespace-nowrap"><div class="font-mono font-bold text-ink">${esc(o.id)}</div><div class="text-[10px] text-ink-muted">${esc(o.date)} ${esc(o.time || "")}</div></td>
+      <td class="p-3"><div class="font-semibold text-ink">${esc(o.customer)}</div><div class="text-[10px] text-ink-muted font-mono">${esc(o.phone || "")}</div></td>
+      <td class="p-3 font-mono font-semibold text-navy">${esc(o.utr || "—")}</td>
+      <td class="p-3 text-right font-mono font-bold text-ink">${fmtINR(o.amount)}</td>
+      <td class="p-3 text-right whitespace-nowrap space-x-1.5">
+        <button type="button" onclick="approveOrderPayment('${esc(o.id)}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold">Approve Payment</button>
+        <button type="button" onclick="rejectOrderPayment('${esc(o.id)}')" class="px-2.5 py-1 rounded border border-crimson text-crimson hover:bg-red-50 text-[11px] font-semibold">Reject</button>
       </td>
     </tr>`).join("");
 }
 
-document.getElementById("admin-feed-search").oninput = renderMerchantFeed;
-document.getElementById("btn-sync-mobikwik").onclick = () => {
-  const mApp = DB.getMerchantApp();
-  mApp.lastSynced = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  DB.saveMerchantApp(mApp);
-  showToast(`Synced ${DB.getOrders().length} payments from ${mApp.provider}`, "success");
+function approveOrderPayment(orderId) {
+  const orders = DB.getOrders();
+  const target = orders.find(o => o.id === orderId);
+  if (!target) return;
+  target.paymentStatus = "Payment Approved";
+  if (target.status === "Placed") target.status = "Sent to Shop";
+  DB.saveOrders(orders);
+  if (IS_FIREBASE_LIVE && fbDb) {
+    fbDb.collection("orders").doc(orderId).set({ paymentStatus: "Payment Approved", status: target.status }, { merge: true }).catch(() => {});
+  }
+  showToast(`Order ${orderId} — Payment Approved! Ready for dispatch.`, "success");
   renderAdminPayments();
-  renderNavbar();
-};
-document.getElementById("btn-disconnect-upi-app").onclick = () => {
-  const mApp = DB.getMerchantApp();
-  mApp.connected = false;
-  DB.saveMerchantApp(mApp);
-  showToast("UPI app disconnected", "info");
-  renderAdminPayments();
-  renderNavbar();
-};
-document.getElementById("btn-connect-upi-app").onclick = async () => {
-  const provider = document.getElementById("admin-upi-provider").value;
-  const mobile = document.getElementById("admin-upi-mobile").value.replace(/\D/g, "");
-  if (mobile.length !== 10) { showToast("Enter a valid 10-digit registered mobile number", "error"); return; }
-  await PaymentService.sendOtp(mobile);
-  openModal(`
-    <div class="p-6 space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-base">Verify ${esc(provider)} Connection</h3>
-        <button type="button" onclick="closeModal()"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <p class="text-xs text-ink-muted">Enter the 6-digit OTP sent to <strong>+91 ${esc(mobile)}</strong></p>
-      <div id="admin-upi-otp-boxes" class="flex justify-between gap-1.5"></div>
-      <button type="button" id="admin-upi-otp-confirm" class="w-full py-2.5 rounded-lg bg-success text-white text-sm font-semibold">Verify &amp; Connect ${esc(provider)}</button>
-    </div>`, "max-w-md");
-  renderOtpBoxes("admin-upi-otp-boxes");
-  document.getElementById("admin-upi-otp-confirm").onclick = async () => {
-    const otp = [...document.querySelectorAll("#admin-upi-otp-boxes input")].map(i => i.value).join("");
-    const v = await PaymentService.verifyOtp(mobile, otp);
-    if (!v.ok) { showToast("Enter all 6 OTP digits", "error"); return; }
-    DB.saveMerchantApp({
-      connected: true,
-      provider,
-      mobile,
-      masked: "******" + mobile.slice(-4),
-      lastSynced: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
-    });
-    closeModal();
-    showToast(`${provider} connected & syncing payments`, "success");
-    renderAdminPayments();
-    renderNavbar();
-  };
-};
+}
 
+function rejectOrderPayment(orderId) {
+  const orders = DB.getOrders();
+  const target = orders.find(o => o.id === orderId);
+  if (!target) return;
+  target.paymentStatus = "Payment Rejected";
+  target.status = "Cancelled";
+  DB.saveOrders(orders);
+  if (IS_FIREBASE_LIVE && fbDb) {
+    fbDb.collection("orders").doc(orderId).set({ paymentStatus: "Payment Rejected", status: "Cancelled" }, { merge: true }).catch(() => {});
+  }
+  showToast(`Order ${orderId} marked Payment Rejected.`, "warning");
+  renderAdminPayments();
+}
+
+function renderMerchantFeed() {
+  const q = (document.getElementById("admin-feed-search").value || "").toLowerCase();
+  const orders = DB.getOrders().filter(o => o.paymentApp !== "Cash on Delivery" && o.paymentStatus !== "Pending Approval");
+  const filtered = orders.filter(o => !q || o.customer.toLowerCase().includes(q) || String(o.amount).includes(q) || o.id.toLowerCase().includes(q) || String(o.utr || "").toLowerCase().includes(q));
+  document.getElementById("admin-feed-tbody").innerHTML = filtered.slice(0, 80).map(o => {
+    const isRejected = o.paymentStatus === "Payment Rejected";
+    const badgeCls = isRejected ? "bg-red-100 text-crimson" : "bg-emerald-100 text-success";
+    const icon = isRejected ? "cancel" : "verified";
+    return `
+    <tr class="hover:bg-surface-low/60">
+      <td class="p-3 whitespace-nowrap text-ink-muted">${esc(o.date)}<br><span class="text-[10px]">${esc(o.time || "")}</span></td>
+      <td class="p-3 font-semibold text-ink">${esc(o.customer)}</td>
+      <td class="p-3">${esc(o.paymentApp || "UPI Direct")}${o.utr ? `<div class="text-[10px] font-mono text-ink-muted">${esc(o.utr)}</div>` : ""}</td>
+      <td class="p-3 font-mono">${esc(o.id)}</td>
+      <td class="p-3 text-right font-mono font-bold">${fmtINR(o.amount)}</td>
+      <td class="p-3">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">
+          <span class="material-symbols-outlined text-xs">${icon}</span> ${esc(o.paymentStatus || "Payment Approved")}
+        </span>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("admin-feed-search").oninput = renderMerchantFeed;
 document.getElementById("btn-save-pay-cfg").onclick = () => {
   const cfg = {
     upiId: document.getElementById("admin-upi-id").value.trim(),
@@ -2957,7 +2934,8 @@ document.getElementById("btn-save-pay-cfg").onclick = () => {
   };
   document.querySelectorAll("[data-ptog]").forEach(chk => { cfg[chk.dataset.ptog] = chk.checked; });
   DB.savePaySettings(cfg);
-  showToast("UPI settings saved", "success");
+  renderNavbar();
+  showToast("UPI settings saved!", "success");
 };
 
 /* ---------- ADMIN SETTINGS ---------- */
